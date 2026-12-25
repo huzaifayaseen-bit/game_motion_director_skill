@@ -1,10 +1,13 @@
 # Game Motion Director
 
 [![CI](https://github.com/huzaifayaseen-bit/game_motion_director_skill/actions/workflows/ci.yml/badge.svg)](https://github.com/huzaifayaseen-bit/game_motion_director_skill/actions/workflows/ci.yml)
+[![Release: v0.1.0](https://img.shields.io/badge/release-v0.1.0-green.svg)](https://github.com/huzaifayaseen-bit/game_motion_director_skill/releases/tag/v0.1.0)
+[![Live Demo](https://img.shields.io/badge/demo-live%20on%20GitHub%20Pages-dcfa70.svg?labelColor=101214)](https://huzaifayaseen-bit.github.io/game_motion_director_skill/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.1.0-green.svg)
 
 A lightweight, dependency-free procedural 3D character animation toolkit and AI agent skill for indie game developers. Turn compact JSON movement plans into offline interactive Three.js r170 previews, H.264 reference videos, and validated 19-joint BVH skeletal clips for Blender and Unity.
+
+**[Try the Live Demo](https://huzaifayaseen-bit.github.io/game_motion_director_skill/)** · **[Download v0.1.0 Release](https://github.com/huzaifayaseen-bit/game_motion_director_skill/releases/tag/v0.1.0)** · **[Showcase Reel (MP4)](demos/videos/reel.mp4)** · **[Sample BVH Exports](demos/bvh/)**
 
 > **Important:** All motion in this toolkit is **synthetic procedural animation** computed from deterministic math and two-link IK. It is **not** captured human motion capture (mocap) and is intended for prototyping, visual reference, blocking, and study.
 
@@ -27,7 +30,7 @@ Game Motion Director solves this with a single deterministic procedural pose sam
 
 ## Original Animation Preview
 
-All images below were rendered directly by this repository's `scripts/director.py` pipeline. Open [`demos/index.html`](demos/index.html) locally in any WebGL 2 browser for the interactive player, or browse [`demos/README.md`](demos/README.md) for videos and sample BVH exports.
+All images below were rendered directly by this repository's `scripts/director.py` pipeline. **[Open the interactive live demo](https://huzaifayaseen-bit.github.io/game_motion_director_skill/)** directly in your browser (or open [`demos/index.html`](demos/index.html) offline), and browse [`demos/README.md`](demos/README.md) for videos and sample BVH exports.
 
 ![Precision jump gameplay preview](demos/images/precision-jump.jpg)
 
