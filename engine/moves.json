@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "units": "metres",
+  "upAxis": "+Y",
+  "forwardAxis": "+X",
+  "rightAxis": "+Z",
+  "supportedModes": ["gameplay", "reference", "mocap"],
+  "supportedViews": ["three-quarter", "side", "left-side", "front", "back", "top", "free"],
+  "supportedWidths": [320, 480, 640, 768, 960, 1024, 1280, 1600, 1920, 2560, 3840],
+  "supportedFps": [12, 15, 24, 25, 30, 48, 50, 60],
+  "skeleton": {
+    "jointCount": 19,
+    "root": "Hips",
+    "eulerOrder": "ZXY",
+    "bvhUnits": "centimetres",
+    "joints": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ]
+  },
+  "moves": [
+    {
+      "id": "walk",
+      "label": "Walk",
+      "category": "locomotion",
+      "defaultSeconds": 6,
+      "obstacle": "none",
+      "description": "Natural walking cycle with heel-toe roll, arm counter-swing, and stance-foot ground locking."
+    },
+    {
+      "id": "sprint",
+      "label": "Sprint",
+      "category": "locomotion",
+      "defaultSeconds": 6,
+      "obstacle": "none",
+      "description": "Forward running cycle with flight phase, counter-rotating torso, and arm drive."
+    },
+    {
+      "id": "speed-vault",
+      "label": "Speed vault",
+      "category": "vault",
+      "defaultSeconds": 6,
+      "obstacle": "vault",
+      "obstacleHeight": 0.91,
+      "description": "One-handed vault over a 0.91 m box with lateral leg swing and landing absorption."
+    },
+    {
+      "id": "kong-vault",
+      "label": "Kong vault",
+      "category": "vault",
+      "defaultSeconds": 6,
+      "obstacle": "vault",
+      "obstacleHeight": 0.91,
+      "description": "Two-handed vault over a 0.91 m box with knees tucked between the arms."
+    },
+    {
+      "id": "precision-jump",
+      "label": "Precision jump",
+      "category": "jump",
+      "defaultSeconds": 6,
+      "obstacle": "gap",
+      "gapWidth": 1.38,
+      "description": "Two-foot takeoff and landing across a 1.38 m gap under gravity."
+    },
+    {
+      "id": "wall-climb",
+      "label": "Wall climb",
+      "category": "climb",
+      "defaultSeconds": 6,
+      "obstacle": "wall",
+      "obstacleHeight": 1.46,
+      "description": "Approach, hand plant, and mantle onto a 1.46 m wall."
+    },
+    {
+      "id": "ledge-pull",
+      "label": "Ledge pull-up",
+      "category": "climb",
+      "defaultSeconds": 6,
+      "obstacle": "ledge",
+      "obstacleHeight": 2.02,
+      "description": "Start from a hanging grip and pull up onto a 2.02 m ledge."
+    },
+    {
+      "id": "slide",
+      "label": "Slide",
+      "category": "traversal",
+      "defaultSeconds": 6,
+      "obstacle": "rail",
+      "clearanceHeight": 1.04,
+      "description": "Low hip slide underneath a rail with approximately 1.04 m clearance."
+    },
+    {
+      "id": "landing-roll",
+      "label": "Landing roll",
+      "category": "recovery",
+      "defaultSeconds": 6,
+      "obstacle": "drop",
+      "dropHeight": 0.46,
+      "description": "Step off a 0.46 m drop into a tucked forward roll and recovery."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Walk cycle study",
+  "mode": "reference",
+  "view": "side",
+  "fps": 30,
+  "width": 1280,
+  "clips": [
+    {"id": "walk", "seconds": 6}
+  ]
+}

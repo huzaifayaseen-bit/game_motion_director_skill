@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+motion-env/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Generated outputs & scratch renders (keep curated demos/ committed)
+out/
+dist/
+build/
+tmp/
+*.tmp
+*-preview/
+*-test/
+*-game/
+*-clean/
+exports/
+.coverage
+
+# Playwright / browser artifacts
+test-results/
+playwright-report/
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

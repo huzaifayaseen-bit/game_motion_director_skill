@@ -1,0 +1,17 @@
+{
+  "title": "The Last Delivery Guy",
+  "mode": "gameplay",
+  "view": "three-quarter",
+  "fps": 30,
+  "width": 1280,
+  "clips": [
+    {"id": "sprint", "seconds": 6},
+    {"id": "speed-vault", "seconds": 6},
+    {"id": "kong-vault", "seconds": 6},
+    {"id": "precision-jump", "seconds": 6},
+    {"id": "wall-climb", "seconds": 6},
+    {"id": "ledge-pull", "seconds": 6},
+    {"id": "slide", "seconds": 6},
+    {"id": "landing-roll", "seconds": 6}
+  ]
+}

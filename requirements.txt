@@ -1,0 +1,17 @@
+# Python dependencies
+
+# Core preview builder (scripts/director.py) and BVH validator (scripts/validate_bvh.py)
+# require Python 3.10+ and ONLY the Python standard library — no pip packages are needed.
+
+# Optional: headless browser checks, stills, BVH batch export, and MP4 video rendering
+# Install in a dedicated virtual environment when needed:
+#   playwright>=1.45
+#
+# After installing Playwright, either install its bundled Chromium:
+#   python -m playwright install chromium
+# Or pass an installed Chrome / Edge / Chromium binary via --browser PATH or GMD_BROWSER.
+#
+# Optional external CLI tools (not Python packages):
+#   - Node.js 20+ (only required for tests/test_engine.mjs and BVH round-trip tests)
+#   - FFmpeg + ffprobe with libx264 (only required for --video MP4 export)
+#   - Blender 3.6+ / 4.x (only required for scripts/bvh_to_fbx.py FBX conversion)

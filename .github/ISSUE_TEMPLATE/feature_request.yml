@@ -1,0 +1,31 @@
+name: Feature request
+description: Propose a new movement, preview control, export option, or documentation improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What game development or animation workflow need does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the expected CLI flag, plan JSON schema change, UI control, or movement behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Are there existing workarounds using custom keyframes, params, or Blender?
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This keeps core preview generation free of unnecessary external dependencies.
+        - label: I would be interested in submitting a PR for this feature.

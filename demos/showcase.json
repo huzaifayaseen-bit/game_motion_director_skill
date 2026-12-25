@@ -1,0 +1,15 @@
+{
+  "title": "Game Motion Director — Parkour Showcase",
+  "mode": "gameplay",
+  "view": "three-quarter",
+  "fps": 30,
+  "width": 1280,
+  "clips": [
+    {"id": "sprint", "seconds": 4},
+    {"id": "precision-jump", "seconds": 4},
+    {"id": "speed-vault", "seconds": 4},
+    {"id": "wall-climb", "seconds": 4},
+    {"id": "slide", "seconds": 4},
+    {"id": "landing-roll", "seconds": 4}
+  ]
+}

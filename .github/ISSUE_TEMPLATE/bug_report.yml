@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a bug in animation generation, preview UI, CLI, BVH export, or docs.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! Please include the exact command and plan details so we can reproduce it.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: What happened vs what you expected?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps / command
+      placeholder: |
+        python scripts/director.py examples/courier.json ../out --mode mocap --fps 30 --bvh root --validate-bvh
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output or report.json snippet
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g., Windows 11, Python 3.12, Node 22, Chrome 130, FFmpeg 7.1, Blender (none)"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Procedural motion / IK (`engine/motion.mjs`)
+        - Scene / camera / overlays (`engine/scene.mjs`)
+        - Preview UI (`engine/player.mjs`, `templates/studio.html`)
+        - CLI / rendering (`scripts/director.py`)
+        - BVH validation (`scripts/validate_bvh.py`)
+        - Blender FBX conversion (`scripts/bvh_to_fbx.py`)
+        - Agent skill / documentation (`SKILL.md`, `docs/`)
+    validations:
+      required: true

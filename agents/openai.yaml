@@ -1,0 +1,14 @@
+interface:
+  display_name: Game Motion Director
+  short_description: Procedural Three.js parkour previews and validated BVH exports
+  default_prompt: Use $game-motion-director to build a rooftop courier preview
+    and export validated BVH parkour clips for Blender and Unity.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

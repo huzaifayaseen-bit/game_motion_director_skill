@@ -1,0 +1,17 @@
+{
+  "title": "Parameterized parkour study",
+  "mode": "reference",
+  "view": "three-quarter",
+  "fps": 60,
+  "width": 1280,
+  "params": {
+    "speed": 1.15,
+    "strideScale": 1.05,
+    "jumpScale": 1.1,
+    "gravity": 9.81
+  },
+  "clips": [
+    {"id": "speed-vault", "seconds": 5, "params": {"vaultHeight": 0.96}},
+    {"id": "precision-jump", "seconds": 5, "params": {"jumpScale": 1.2}}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Custom keyframe salute and crouch",
+  "mode": "mocap",
+  "view": "three-quarter",
+  "fps": 30,
+  "width": 1280,
+  "clips": [
+    {
+      "id": "custom",
+      "label": "Custom squat & reach",
+      "seconds": 4,
+      "params": {"obstacle": "none"},
+      "keyframes": [
+        {
+          "t": 0,
+          "x": 0,
+          "y": 0.93,
+          "lean": 0.05,
+          "leftFoot": [0, 0.096, -0.11],
+          "rightFoot": [0, 0.096, 0.11],
+          "leftHand": [0.06, 0.88, -0.24],
+          "rightHand": [0.06, 0.88, 0.24]
+        },
+        {
+          "t": 1.2,
+          "x": 0.15,
+          "y": 0.62,
+          "lean": 0.35,
+          "leftFoot": [0.05, 0.096, -0.13],
+          "rightFoot": [0.1, 0.096, 0.13],
+          "leftHand": [0.38, 0.82, -0.22],
+          "rightHand": [0.38, 0.82, 0.22]
+        },
+        {
+          "t": 2.4,
+          "x": 0.3,
+          "y": 0.94,
+          "lean": 0.0,
+          "leftFoot": [0.22, 0.096, -0.12],
+          "rightFoot": [0.22, 0.096, 0.12],
+          "leftHand": [0.68, 1.56, -0.24],
+          "rightHand": [0.68, 1.56, 0.24]
+        },
+        {
+          "t": 4.0,
+          "x": 0.3,
+          "y": 0.93,
+          "lean": 0.05,
+          "leftFoot": [0.22, 0.096, -0.11],
+          "rightFoot": [0.22, 0.096, 0.11],
+          "leftHand": [0.32, 0.88, -0.24],
+          "rightHand": [0.32, 0.88, 0.24]
+        }
+      ]
+    }
+  ]
+}

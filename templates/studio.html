@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Motion Director</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#101214;--panel:#181b1e;--surface:#232528;--border:#3e4145;--accent:#dcfa70;--text:#f4f1e9;--muted:#a9acb1;--ok:#6ce59c;--warn:#ffb454}
+body{background:var(--bg);color:var(--text);margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:min(1220px,96vw,calc((100dvh - 208px) * 1.7778));min-width:min(96vw,320px);margin:auto;padding:14px 0 24px}
+header,footer,.bar,.track,.bottom,.left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin:2px 0 12px}
+.mark{display:inline-block;background:var(--accent);width:20px;height:22px;clip-path:polygon(0 0,46% 0,100% 50%,46% 100%,0 100%,51% 50%);flex:none}
+h1{font-size:17px;letter-spacing:-.5px;margin:0}
+select,button{color:var(--text);border:1px solid var(--border);background:var(--surface);font:550 13px system-ui,-apple-system,sans-serif;padding:7px 10px;border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.active{border-color:var(--accent);color:var(--accent);background:#252a1b}
+#go{background:var(--accent);color:#141709;min-width:72px;border:none;font-weight:700}
+select:disabled{opacity:.48;cursor:default}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#25282c;border-radius:10px;touch-action:none}
+.track{margin:10px 0 8px;flex-wrap:nowrap;gap:8px}
+.scrubber{position:relative;flex:1;min-width:80px;display:flex;align-items:center}
+.scrubber input{accent-color:var(--accent);width:100%;cursor:pointer;position:relative;z-index:2;margin:0}
+#ticks{position:absolute;inset:0 6px;pointer-events:none;z-index:1}
+#ticks span{position:absolute;top:50%;width:2px;height:12px;transform:translateY(-50%);background:rgba(244,241,233,.32);border-radius:1px}
+time{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px;color:#d8dadc}
+footer,.bottom{justify-content:space-between;gap:8px}
+footer{margin-top:4px}
+.bottom{font-size:12px;color:var(--muted);margin-top:10px}
+.bar,.left{gap:6px}
+#error{color:#ffb797;background:#2c1816;border:1px solid #72362e;padding:10px 12px;border-radius:8px;margin-bottom:10px}
+#error:empty{display:none}
+details#validation{margin-top:12px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+details#validation summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;list-style:none}
+details#validation summary::-webkit-details-marker{display:none}
+.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;letter-spacing:.3px;background:#32363b;color:var(--text)}
+.badge.ok{background:#183a28;color:var(--ok)}
+.badge.warn{background:#3d2c15;color:var(--warn)}
+#validation-body{margin:10px 0 4px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d5d8dc;white-space:pre-wrap}
+.val-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+@media(max-width:720px){
+ main{max-width:96vw;padding:10px 0 18px}
+ h1{font-size:16px}
+ select,button{font-size:12px;padding:6px 8px}
+ .track{flex-wrap:wrap}
+ time{width:100%;text-align:right;order:3}
+ .bottom span:last-child{display:none}
+}
+</style></head>
+<body><main>
+<header>
+<div class="left"><i class="mark" aria-hidden="true"></i><h1 id="title">Game Motion Director</h1></div>
+<div class="bar">
+<select id="mode" aria-label="Scene mode">
+<option value="gameplay">Gameplay concept</option>
+<option value="reference">Animation reference</option>
+<option value="mocap">MoCap reference</option>
+</select>
+<select id="view" aria-label="Camera angle">
+<option value="three-quarter">Three-quarter</option>
+<option value="side">Right side</option>
+<option value="left-side">Left side</option>
+<option value="front">Front oblique</option>
+<option value="back">Back oblique</option>
+<option value="top">Top overhead</option>
+<option value="free">Free orbit</option>
+</select>
+</div>
+</header>
+<div id="error" role="alert" aria-live="assertive"></div>
+<canvas aria-label="3D procedural character animation preview"></canvas>
+<div class="track">
+<button id="go" aria-label="Play or pause" aria-pressed="true">Pause</button>
+<button id="restart" aria-label="Restart clip or sequence" title="Restart (R)">⏮</button>
+<div class="scrubber"><div id="ticks" aria-hidden="true"></div><input id="seek" aria-label="Timeline scrubber" type="range" min="0" value="0" step="0.001"></div>
+<time id="clock" aria-live="off"></time>
+</div>
+<footer>
+<div class="bar">
+<select id="shot" aria-label="Select animation clip"></select>
+<button id="repeat" aria-pressed="false" title="Toggle clip loop (L)">Loop clip</button>
+<button id="prev" aria-label="Previous frame">−1f</button>
+<button id="next" aria-label="Next frame">+1f</button>
+<select id="speed" aria-label="Playback speed">
+<option value=".1">0.1×</option>
+<option value=".25">0.25×</option>
+<option value=".5">0.5×</option>
+<option selected value="1">1×</option>
+<option value="1.5">1.5×</option>
+<option value="2">2×</option>
+</select>
+<button id="skel" aria-pressed="false" title="Toggle skeleton overlay (S)">Skeleton</button>
+<button id="trails" aria-pressed="false" title="Toggle motion trajectories">Trails</button>
+<button id="com" aria-pressed="false" title="Toggle center of mass marker">COM</button>
+</div>
+<div class="bar">
+<select id="root" aria-label="BVH root motion mode">
+<option value="travel">Root motion</option>
+<option value="in-place">In place</option>
+</select>
+<button id="save">Save BVH ↓</button>
+<button id="save-png" title="Export current canvas frame as PNG">PNG</button>
+<button id="save-plan" title="Export active plan configuration as JSON">Plan JSON</button>
+</div>
+</footer>
+<details id="validation">
+<summary><span>Validation report</span><span id="val-status" class="badge">Expand to run</span></summary>
+<pre id="validation-body">Open this panel to inspect bone-length consistency, joint heights, angular velocity, foot slip, framing, and clearance checks for the current clip.</pre>
+<div class="val-actions"><button id="copy-report" type="button">Copy report JSON</button></div>
+</details>
+<div class="bottom"><span id="info"></span><span>Space: play/pause · ←/→: step · R: restart · L: loop · S: skeleton</span></div>
+</main>
+<script>
+window.addEventListener('error',e=>{document.getElementById('error').textContent='Preview failed. Use a WebGL 2 browser. '+(e.message||'')})
+</script>
+<script type="module">
+import * as T from "data:text/javascript;base64,@@THREE@@";
+const cfg=@@CONFIG@@;
+@@ENGINE@@
+</script></body></html>
